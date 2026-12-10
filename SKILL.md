@@ -25,8 +25,10 @@ with strict top-down structure and controlled domain jargon.
    voice, restricted verb forms, and banned punctuation.
 4. **Gate domain jargon**: Permit authorized Technical Nouns and Technical Verbs,
    but define specialized terms inline on first use and keep terms consistent.
-5. **Run the Verification Gate**: Check word counts, voice, safety placement,
-   and list formatting before finalizing output.
+5. **Attach authoritative proofs**: Cite the primary standard when a claim
+   depends on a specification (for example, an RFC section).
+6. **Run the Verification Gate**: Check word counts, voice, safety placement,
+   proofs, and list formatting before you finalize output.
 
 ---
 
@@ -140,7 +142,23 @@ four strict controls:
 
 ---
 
-## 4. Document-Type Profiles
+## 4. Authoritative Proofs
+
+Use authoritative primary sources when a document states protocol rules, API
+contracts, or compliance claims.
+
+1. **Cite the primary source**: Reference the exact document and section (for
+   example, RFC 9110 §14.2, a POSIX manual page, or a vendor specification).
+2. **Quote verbatim text only**: Check the raw specification before you quote a
+   rule. Never paraphrase text inside quotation marks.
+3. **Mark normative force**: State whether a cited clause is mandatory (`MUST`,
+   `MUST NOT`), recommended (`SHOULD`), or optional (`MAY`).
+4. **Keep proofs targeted**: Include only the proof that supports the technical
+   claim. Do not attach unrelated specification text.
+
+---
+
+## 5. Document-Type Profiles
 
 Apply the STE base across every documentation target using these profile rules:
 
@@ -162,7 +180,7 @@ Apply the STE base across every documentation target using these profile rules:
 
 ---
 
-## 5. Verification Gate (Before Output)
+## 6. Verification Gate (Before Output)
 
 * [ ] Top-down hierarchy preserved (entry/overview -> modules -> details)?
 * [ ] Procedural sentences <= 20 words with 1 imperative action?
@@ -171,4 +189,5 @@ Apply the STE base across every documentation target using these profile rules:
 * [ ] Active voice used (passive only in descriptions where actor is unknown/irrelevant)?
 * [ ] Noun clusters <= 3 words (or broken cleanly with hyphens/prepositions)?
 * [ ] Specialized jargon defined inline on first use and 100% consistent?
+* [ ] Primary sources (for example, RFC sections) cited with verbatim quotes and normative levels when needed?
 * [ ] `WARNING` / `CAUTION` blocks placed *before* risky steps with consequences stated?
