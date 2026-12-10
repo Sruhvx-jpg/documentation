@@ -155,6 +155,8 @@ contracts, or compliance claims.
    `MUST NOT`), recommended (`SHOULD`), or optional (`MAY`).
 4. **Keep proofs targeted**: Include only the proof that supports the technical
    claim. Do not attach unrelated specification text.
+5. **Name the source directly**: Use the source name in headings and text (for
+   example, `RFC 9110`). Do not write meta-labels such as "Authoritative Proof".
 
 ---
 
