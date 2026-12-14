@@ -1,11 +1,9 @@
 # Documentation (ASD-STE100 Base)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Antigravity%20%7C%20Claude%20%7C%20Codex-blueviolet.svg)](#skill-index)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Antigravity%20%7C%20Claude%20%7C%20Codex-blueviolet.svg)](SKILL.md)
 
 Domain-indexed agent skill for writing, editing, and auditing technical documentation using **ASD-STE100 (Issue 9)** Simplified Technical English as the base layer.
-
-## Skill Index
 
 ```text
 documentation/
