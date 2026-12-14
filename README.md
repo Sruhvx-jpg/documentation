@@ -3,20 +3,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Antigravity%20%7C%20Claude%20%7C%20Codex-blueviolet.svg)](SKILL.md)
 
-Domain-indexed agent skill for writing, editing, and auditing technical documentation using **ASD-STE100 (Issue 9)** Simplified Technical English as the base layer.
+Agent skill for writing, editing, and auditing technical documentation using **ASD-STE100 (Issue 9)** Simplified Technical English as the base layer.
 
 ```text
 documentation/
-├── SKILL.md                                   # Skill router + master rule index
+├── SKILL.md                             # Start here: pipeline, STE100 core rules, grounding/proof rules, verification gate
 └── references/
-    ├── ste100-base-rules.md                   # STE-01..09     Hard caps, grammar, voice, safety blocks, rewrites
-    ├── ste100-word-swaps.md                   # SWAP-01..02    Bloat-to-STE verb & connector swap tables
-    ├── jargon-and-grounding.md                # GRD-01..05     Jargon rules, concrete traces, primary-source proofs
-    ├── profile-architecture.md                # PROF-ARCH      Architecture & design doc profile + example
-    ├── profile-readme-runbook.md              # PROF-RUN       README, setup guide & CLI runbook profile + example
-    ├── profile-api-protocol.md                # PROF-API       API & protocol doc profile + wire trace example
-    ├── profile-code-comments.md               # PROF-CODE      Code comments, docstrings & unsafe Safety profile
-    └── verification-gate.md                   # Checklist      Pre-output verification gate
+    ├── profiles.md                      # Document-type templates & Before/After examples (Architecture, README, API, Comments)
+    ├── ste100-word-swaps.md             # Bloat-to-STE verb & connector swap tables + base STE Before/After rewrites
+    └── grounding-and-proofs.md          # Jargon rewrites, runtime trace example, and verbatim RFC proof example
 ```
 
 ## Contributing

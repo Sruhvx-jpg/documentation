@@ -11,59 +11,102 @@ description: >-
 
 Authoring standard for all technical documentation. **ASD-STE100 (Issue 9)** Simplified Technical English is the mandatory linguistic foundation, paired with strict top-down structure, controlled domain jargon, concrete grounded examples, and primary-source proofs.
 
-## Authoring Pipeline (Top-Down)
+## 1. Start Here: Authoring Pipeline (Top-Down)
 
-1. **Identify the document profile**: Architecture/Design, README/Runbook, API/Protocol, or Code Comments/Docstrings.
-2. **Load only the needed reference file(s)** from the Domain Index below (progressive disclosure).
-3. **Organize top-down**: Start at the system boundary or entry point, then move to modules, interfaces, and leaf details. Never explain bottom-up.
-4. **Apply ASD-STE100 Issue 9 rules**: Enforce sentence limits, active/imperative voice, restricted verb forms, and banned punctuation.
-5. **Gate domain jargon & ground mechanics**: Define specialized terms inline on first use, name concrete data, show short inline-annotated snippets, and walk numerical traces when behavior depends on state, buffers, or boundaries.
-6. **Attach primary-source proofs**: Cite the primary standard directly (for example, an RFC section) with verbatim quotes and normative levels when a claim depends on a specification.
-7. **Run the Verification Gate**: Check every item in [verification-gate.md](./references/verification-gate.md) before finalizing output.
-
----
-
-## Domain Index
-
-| Domain | Reference File | IDs | Load When Working On |
-| --- | --- | --- | --- |
-| **STE100 Base Rules** | [references/ste100-base-rules.md](./references/ste100-base-rules.md) | `STE-01`..`STE-09` | Any documentation task (caps, grammar, voice, safety blocks, rewrites) |
-| **Bloat-to-STE Swaps** | [references/ste100-word-swaps.md](./references/ste100-word-swaps.md) | `SWAP-01`..`SWAP-02` | Simplifying or auditing verbose prose, verbs, connectors, and modifiers |
-| **Jargon, Grounding & Proofs** | [references/jargon-and-grounding.md](./references/jargon-and-grounding.md) | `GRD-01`..`GRD-05` | Defining jargon, writing runtime traces/snippets, or citing RFCs/specs |
-| **Architecture & Design** | [references/profile-architecture.md](./references/profile-architecture.md) | `PROF-ARCH` | Architecture specs, design docs, data/control flow, capacity traces |
-| **READMEs & CLI Runbooks** | [references/profile-readme-runbook.md](./references/profile-readme-runbook.md) | `PROF-RUN` | READMEs, setup guides, onboarding docs, destructive CLI runbooks |
-| **API & Protocol Docs** | [references/profile-api-protocol.md](./references/profile-api-protocol.md) | `PROF-API` | HTTP/RPC API docs, wire framing rules, error tables, wire traces |
-| **Code Comments & Docstrings** | [references/profile-code-comments.md](./references/profile-code-comments.md) | `PROF-CODE` | Function/module docstrings, inline "why" comments, `unsafe` `# Safety` blocks |
-| **Verification Gate** | [references/verification-gate.md](./references/verification-gate.md) | Checklist | Final pre-output audit of every created or edited document |
+1. **Pick the document profile**: Architecture/Design, README/Runbook, API/Protocol, or Code Comments/Docstrings.
+2. **Organize top-down**: Start at the system boundary or entry point, then move to modules, interfaces, and leaf details. Never explain bottom-up.
+3. **Write with the ASD-STE100 Core Rules below**: Enforce hard word caps, active/imperative voice, allowed verb forms, and banned punctuation.
+4. **Gate domain jargon & ground mechanics**: Define specialized terms inline on first use, name concrete data, include short inline-annotated snippets, and walk numerical traces when behavior depends on state, buffers, or boundaries.
+5. **Cite primary sources directly**: Reference the exact specification section (for example, `RFC 9112 §3.2`) with verified verbatim quotes and explicit normative force (`MUST`, `SHOULD`, `MAY`).
+6. **Load an optional reference file** only when you need full templates, word-swap tables, or before/after examples (see Section 5).
+7. **Run the Verification Gate** (Section 6) before finalizing output.
 
 ---
 
-## Master Rule Index
+## 2. ASD-STE100 (Issue 9) Core Rules
 
-### ASD-STE100 Base Rules (`references/ste100-base-rules.md`)
-- `STE-01`: Words (One Word, One Meaning)
-- `STE-02`: Multi-Word Nouns (<= 3 consecutive nouns)
-- `STE-03`: Verbs & Voice (Allowed/banned forms, active voice)
-- `STE-04`: Sentences & Vertical Lists (Complete sentences, 3+ items -> vertical list)
-- `STE-05`: Procedural Writing (Imperative lead, condition first, 1 action, <= 20 words)
-- `STE-06`: Descriptive Writing (General-to-specific, <= 25 words, <= 6 sentences)
-- `STE-07`: Safety Instructions (`WARNING`, `CAUTION`, `NOTE` placement & severity)
-- `STE-08`: Punctuation & Word Count (No `;`, hyphenated groups = 1 word, no nested parens)
-- `STE-09`: Writing Practices (No idioms, phrasal verbs, or stylistic synonyms)
+### Hard Caps & Structural Limits
 
-### Bloat-to-STE Word Swaps (`references/ste100-word-swaps.md`)
-- `SWAP-01`: Action & State Verbs (19 swaps)
-- `SWAP-02`: Connectors, Prepositions & Modifiers (9 swaps)
+| Element | Rule / Limit |
+| :--- | :--- |
+| **Procedural sentence** | Max **20 words**; **1 instruction** per sentence (exception: tightly coupled simultaneous actions). |
+| **Descriptive sentence** | Max **25 words**. |
+| **Paragraph length** | Max **6 sentences**; strictly **1 topic** per paragraph. |
+| **Noun cluster** | Max **3 nouns** in a row (unless an established Technical Noun). |
+| **Semicolons (`;`)** | **Banned.** Split into separate sentences or a vertical list. |
+| **Hyphenated words** | Count as **1 word** toward sentence word limits. |
 
-### Jargon Governance, Grounding & Proofs (`references/jargon-and-grounding.md`)
-- `GRD-01`: Earned Precision & First-Use Inline Definition
-- `GRD-02`: Zero Synonym Drift
-- `GRD-03`: No Noun-to-Verb Abuse
-- `GRD-04`: Concrete Grounded Explanations (Data, Annotated Code & Numerical Traces)
-- `GRD-05`: Authoritative Proofs & Primary Sources (Verbatim Quotes, Normative Force, Direct Source Names)
+### Grammar, Voice & Safety (Sections 1–9)
 
-### Document-Type Profiles
-- `PROF-ARCH`: Architecture & Design Docs (`references/profile-architecture.md`)
-- `PROF-RUN`: READMEs, Setup Guides & CLI Runbooks (`references/profile-readme-runbook.md`)
-- `PROF-API`: API & Protocol Docs (`references/profile-api-protocol.md`)
-- `PROF-CODE`: Code Comments & Docstrings (`references/profile-code-comments.md`)
+1. **Words (One Word, One Meaning)**: Use plain, unambiguous words in a single consistent meaning and part of speech. Cut filler qualifiers (*basically*, *simply*, *easily*, *properly*, *various*).
+2. **Multi-Word Nouns**: Never stack more than **3 nouns** consecutively. Break longer clusters with prepositions (`of`, `for`, `with`, `on`) or hyphens.
+3. **Verbs & Voice**:
+   * **Allowed**: Infinitive (`to check`), imperative (`Check`), simple present (`checks`), simple past (`checked`), future with `will` (`will check`), and past participle **only as an adjective** (*the locked buffer*).
+   * **Banned**: Progressive (`-ing` verbs such as *is running*), perfect tenses (`has failed`, `had closed`), and nouns turned into verbs.
+   * **Voice**: Use **active voice** (imperative mood for procedures). Passive voice is allowed only in descriptive text when the actor is unknown or irrelevant.
+4. **Sentences & Lists**: Write complete grammatical sentences with articles (`a`, `an`, `the`). Convert sentences with 3+ items, branches, or options into **vertical lists**.
+5. **Procedural Writing**: Start every step with an **imperative verb**. Put conditions, triggers, or locations **before** the action (*"If the checksum fails, discard the packet."*). Keep to **1 instruction** per sentence (<= 20 words).
+6. **Descriptive Writing**: Move general to specific. Stay within **25 words/sentence** and **6 sentences/paragraph**.
+7. **Safety Instructions**: Always place `WARNING` and `CAUTION` **before** the step they govern, starting with a direct command/condition and stating the exact consequence:
+   * **`WARNING`**: Risk of **death or severe injury** to personnel.
+   * **`CAUTION`**: Risk of **damage to hardware, software, or data**.
+   * **`NOTE`**: Non-safety supplementary information only.
+8. **Punctuation & Word Count**: No semicolons (`;`). Use hyphens to bind compound modifiers (1 word per hyphenated group). Avoid nested parentheses.
+9. **Writing Practices**: Avoid idioms, phrasal verbs (*set up* -> *configure* / *install*), and stylistic synonyms. Rewrite around a direct active verb when a word swap reads poorly.
+
+---
+
+## 3. Jargon, Concrete Grounding & Primary-Source Proofs
+
+### Domain Jargon Governance (Technical Nouns & Verbs)
+1. **Earned precision only**: Use a technical term only when plain English loses exact specification meaning (*idempotency key*, *ring buffer*, *backpressure*).
+2. **Define on first use**: Add a short inline parenthetical: `BDP (bandwidth-delay product: max bytes in flight)`.
+3. **Zero synonym drift**: Pick one Technical Noun or Technical Verb per concept and use it identically throughout.
+4. **No noun-to-verb abuse**: Never invent verbs from nouns (avoid *architecting*, *provisioning*, *onboarding*, *actioning*).
+
+### Concrete Grounded Explanations (Runtime Mechanics)
+When explaining a function, buffer, queue, state machine, or protocol mechanism:
+1. **Name concrete data and conditions first**: Name the exact unit (`a 512-byte log line`, `a 16-byte frame header`), never vague labels (`an event`, `data`, `trigger check`). State purpose and trigger condition up front.
+2. **Show a short inline-annotated snippet**: Show only core lines with short plain-English inline comments explaining the exact state change or invariant.
+3. **Walk a concrete numerical trace**: Trace actual numbered items, queue counts, or byte offsets (`Line #1 -> #2 -> #99 -> #100`) so boundary behavior and latency spikes are explicit.
+
+### Authoritative Proofs (Primary Sources)
+1. **Cite the primary source**: Reference the exact document and section (`RFC 9112 §3.2`, POSIX man page, vendor spec).
+2. **Quote verbatim text only**: Verify raw source text before quoting. Never paraphrase inside quotation marks.
+3. **Mark normative force**: State whether a cited clause is mandatory (`MUST`, `MUST NOT`), recommended (`SHOULD`), or optional (`MAY`).
+4. **Keep proofs targeted**: Attach only the text that proves the claim.
+5. **Name the source directly**: Use the source name in headings and prose (`RFC 9112 §3.2`), never meta-labels like "Authoritative Proof".
+
+---
+
+## 4. Document-Type Profiles (Quick Order)
+
+* **Architecture & Design**: System boundary / goal -> Top-level components -> Control & data flow -> Failure modes & invariants. *(Descriptive STE caps, active component voice, numerical capacity traces.)*
+* **READMEs, Setup Guides & CLI Runbooks**: What it does -> Prerequisites -> Quickstart steps -> Configuration -> Troubleshooting. *(Procedural STE caps, preconditions first, `CAUTION` before destructive commands.)*
+* **API & Protocol Docs**: Endpoint / frame overview -> Auth & headers -> Request/wire schema -> Response & error states. *(Exact types, no ambiguous modals, vertical error codes, wire traces.)*
+* **Code Comments & Docstrings**: Purpose / contract -> Preconditions & invariants -> Return/error semantics (and `# Safety` for `unsafe`). *(Comment **why**, never **what**.)*
+
+---
+
+## 5. Optional Reference Files (Load On Demand)
+
+| Reference File | Load When |
+| --- | --- |
+| [references/profiles.md](./references/profiles.md) | You want full Before/After templates for Architecture, README/Runbook, API/Protocol, or Code Comments/Docstrings. |
+| [references/ste100-word-swaps.md](./references/ste100-word-swaps.md) | You are simplifying/auditing verbose prose and need the Bloat-to-STE verb/connector swap tables or base STE before/after rewrites. |
+| [references/grounding-and-proofs.md](./references/grounding-and-proofs.md) | You want concrete Before/After examples for jargon definitions, runtime traces (`BatchFlusher`), or RFC verbatim proofs. |
+
+---
+
+## 6. Verification Gate (Before Output)
+
+* [ ] Top-down hierarchy preserved (entry/overview -> modules -> details)?
+* [ ] Procedural sentences <= 20 words with 1 imperative action?
+* [ ] Descriptive sentences <= 25 words and paragraphs <= 6 sentences?
+* [ ] Zero semicolons (`;`), zero `-ing` progressive verbs, zero perfect tenses?
+* [ ] Active voice used (passive only in descriptions where actor is unknown/irrelevant)?
+* [ ] Noun clusters <= 3 words (or broken cleanly with hyphens/prepositions)?
+* [ ] Specialized jargon defined inline on first use and 100% consistent?
+* [ ] Runtime mechanics grounded with concrete data, short inline-annotated code, and numerical traces where helpful?
+* [ ] Primary sources (for example, RFC sections) cited directly with verbatim quotes and normative levels when needed?
+* [ ] `WARNING` / `CAUTION` blocks placed *before* risky steps with consequences stated?
