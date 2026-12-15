@@ -45,6 +45,13 @@ Authoring standard for all technical documentation. **ASD-STE100 (Issue 9)** Sim
    * **Banned**: Progressive (`-ing` verbs such as *is running*), perfect tenses (`has failed`, `had closed`), and nouns turned into verbs.
    * **Voice**: Use **active voice** (imperative mood for procedures). Passive voice is allowed only in descriptive text when the actor is unknown or irrelevant.
 4. **Sentences & Lists**: Write complete grammatical sentences with articles (`a`, `an`, `the`). Convert sentences with 3+ items, branches, or options into **vertical lists**.
+   * **Structured Repro & Verification List Skeleton** (use for bug reports, repro steps, and test requirements instead of flat prose):
+     ```markdown
+     1. **<Phase or scenario label>**: <Action or precondition in active voice.>
+        - <Outcome or check header (for example, `Observed:` or `Required checks:`):>
+          - <Concrete leaf assertion, log line, or metric.>
+          - <Concrete leaf assertion, status code, or state.>
+     ```
 5. **Procedural Writing**: Start every step with an **imperative verb**. Put conditions, triggers, or locations **before** the action (*"If the checksum fails, discard the packet."*). Keep to **1 instruction** per sentence (<= 20 words).
 6. **Descriptive Writing**: Move general to specific. Stay within **25 words/sentence** and **6 sentences/paragraph**.
 7. **Safety Instructions**: Always place `WARNING` and `CAUTION` **before** the step they govern, starting with a direct command/condition and stating the exact consequence:
