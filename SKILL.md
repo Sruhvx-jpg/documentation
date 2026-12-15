@@ -60,15 +60,17 @@ Authoring standard for all technical documentation. **ASD-STE100 (Issue 9)** Sim
 
 ### Domain Jargon Governance (Technical Nouns & Verbs)
 1. **Earned precision only**: Use a technical term only when plain English loses exact specification meaning (*idempotency key*, *ring buffer*, *backpressure*).
-2. **Define on first use**: Add a short inline parenthetical: `BDP (bandwidth-delay product: max bytes in flight)`.
-3. **Zero synonym drift**: Pick one Technical Noun or Technical Verb per concept and use it identically throughout.
-4. **No noun-to-verb abuse**: Never invent verbs from nouns (avoid *architecting*, *provisioning*, *onboarding*, *actioning*).
+2. **No short forms or ad-hoc acronyms (be explicit)**: Spell out technical terms in full instead of using shorthand (`Multipart Upload`, not `MPU`; `write-ahead log`, not `WAL`; `garbage collection`, not `GC`). Never introduce a parenthetical acronym just to shorten the rest of the document (avoid `Multipart Upload (MPU)` followed by `MPU`). Allow only universally standard protocol/interface names (`HTTP`, `JSON`, `S3`, `API`, `RFC`, `CLI`, `TLS`, `SQL`) or exact code identifiers.
+3. **Define on first use**: Add a short inline parenthetical when a spelled-out term is still specialized: `bandwidth-delay product (maximum bytes in flight)`.
+4. **Zero synonym drift**: Pick one Technical Noun or Technical Verb per concept and use it identically throughout.
+5. **No noun-to-verb abuse**: Never invent verbs from nouns (avoid *architecting*, *provisioning*, *onboarding*, *actioning*).
 
 ### Concrete Grounded Explanations (Runtime Mechanics)
 When explaining a function, buffer, queue, state machine, or protocol mechanism:
 1. **Name concrete data and conditions first**: Name the exact unit (`a 512-byte log line`, `a 16-byte frame header`), never vague labels (`an event`, `data`, `trigger check`). State purpose and trigger condition up front.
 2. **Show a short inline-annotated snippet**: Show only core lines with short plain-English inline comments explaining the exact state change or invariant.
 3. **Walk a concrete numerical trace**: Trace actual numbered items, queue counts, or byte offsets (`Line #1 -> #2 -> #99 -> #100`) so boundary behavior and latency spikes are explicit.
+4. **State scheduled timing and delay-window risks explicitly**: When a cleanup, sync, or recovery task runs on a **scheduled sweep** or delayed timer rather than immediately, state the schedule explicitly and warn operators of any overlap risk during the delay window (for example, doubled storage cost when retrying a large failed upload before the next scheduled cleanup runs).
 
 ### Authoritative Proofs (Primary Sources)
 1. **Cite the primary source**: Reference the exact document and section (`RFC 9112 §3.2`, POSIX man page, vendor spec).
@@ -106,7 +108,9 @@ When explaining a function, buffer, queue, state machine, or protocol mechanism:
 * [ ] Zero semicolons (`;`), zero `-ing` progressive verbs, zero perfect tenses?
 * [ ] Active voice used (passive only in descriptions where actor is unknown/irrelevant)?
 * [ ] Noun clusters <= 3 words (or broken cleanly with hyphens/prepositions)?
+* [ ] Zero ad-hoc short forms or acronyms (technical terms like `Multipart Upload` spelled out in full)?
 * [ ] Specialized jargon defined inline on first use and 100% consistent?
 * [ ] Runtime mechanics grounded with concrete data, short inline-annotated code, and numerical traces where helpful?
+* [ ] Scheduled or delayed background tasks explicitly state their timing and operator delay-window risks?
 * [ ] Primary sources (for example, RFC sections) cited directly with verbatim quotes and normative levels when needed?
 * [ ] `WARNING` / `CAUTION` blocks placed *before* risky steps with consequences stated?

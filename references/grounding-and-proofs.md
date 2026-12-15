@@ -6,9 +6,13 @@ Concrete Before/After examples for controlled technical jargon, runtime traces w
 
 ## 1. Domain Jargon Governance
 
+### No Short Forms (Be Explicit)
+* **Before**: The scheduled MPU GC reaps orphaned MPU sessions older than 24 hours.
+* **After**: The scheduled Multipart Upload garbage collection sweep aborts abandoned Multipart Upload sessions older than 24 hours.
+
 ### First-Use Inline Definition
 * **Before**: The ingest node writes to the WAL and triggers backpressure when the receiver queue saturates.
-* **After**: The ingest node writes each record to the WAL (write-ahead log: an append-only crash recovery file). When the receiver buffer fills, the node applies backpressure (a slow-down signal to the sender).
+* **After**: The ingest node writes each record to the write-ahead log (an append-only crash recovery file). When the receiver buffer fills, the node applies backpressure (a slow-down signal to the sender).
 
 ### Zero Synonym Drift
 * **Before**: Parse the payload first. Validate the request body size. Hash the message blob before storage. *(three names for one object)*
