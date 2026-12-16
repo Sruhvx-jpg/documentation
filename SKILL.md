@@ -44,7 +44,7 @@ Authoring standard for all technical documentation. **ASD-STE100 (Issue 9)** Sim
    * **Allowed**: Infinitive (`to check`), imperative (`Check`), simple present (`checks`), simple past (`checked`), future with `will` (`will check`), and past participle **only as an adjective** (*the locked buffer*).
    * **Banned**: Progressive (`-ing` verbs such as *is running*), perfect tenses (`has failed`, `had closed`), and nouns turned into verbs.
    * **Voice**: Use **active voice** (imperative mood for procedures). Passive voice is allowed only in descriptive text when the actor is unknown or irrelevant.
-4. **Sentences & Lists**: Write complete grammatical sentences with articles (`a`, `an`, `the`). Convert sentences with 3+ items, branches, or options into **vertical lists**.
+4. **Sentences & Lists**: Write complete grammatical sentences with articles (`a`, `an`, `the`). Reserve bullet or numbered lists for procedural steps, repro checks, components, benefits, or 3+ discrete options. Keep every list item short and self-explanatory, and define any jargon inline in parentheses. Never fragment a conceptual explanation into bullet points or numbered items.
    * **Structured Repro & Verification List Skeleton** (use for bug reports, repro steps, and test requirements instead of flat prose):
      ```markdown
      1. **<Phase or scenario label>**: <Action or precondition in active voice.>
@@ -53,7 +53,7 @@ Authoring standard for all technical documentation. **ASD-STE100 (Issue 9)** Sim
           - <Concrete leaf assertion, status code, or state.>
      ```
 5. **Procedural Writing**: Start every step with an **imperative verb**. Put conditions, triggers, or locations **before** the action (*"If the checksum fails, discard the packet."*). Keep to **1 instruction** per sentence (<= 20 words).
-6. **Descriptive Writing**: Move general to specific. Stay within **25 words/sentence** and **6 sentences/paragraph**.
+6. **Descriptive Writing**: Move general to specific in a single cohesive paragraph (<= 6 sentences, <= 25 words/sentence). Do not split an explanation into bullet points or numbered lists.
 7. **Safety Instructions**: Always place `WARNING` and `CAUTION` **before** the step they govern, starting with a direct command/condition and stating the exact consequence:
    * **`WARNING`**: Risk of **death or severe injury** to personnel.
    * **`CAUTION`**: Risk of **damage to hardware, software, or data**.
@@ -79,6 +79,7 @@ When explaining a function, buffer, queue, state machine, or protocol mechanism:
 3. **Walk a concrete numerical trace**: Trace actual numbered items, queue counts, or byte offsets (`Line #1 -> #2 -> #99 -> #100`) so boundary behavior and latency spikes are explicit.
 4. **State scheduled timing and delay-window risks explicitly**: When a cleanup, sync, or recovery task runs on a **scheduled sweep** or delayed timer rather than immediately, state the schedule explicitly and warn operators of any overlap risk during the delay window (for example, doubled storage cost when retrying a large failed upload before the next scheduled cleanup runs).
 5. **Literal mechanics only (no analogies)**: Never use analogies or metaphors to explain behavior. State the exact operation, data, and state change in literal terms.
+6. **Single-paragraph explanations (lists for components and benefits only)**: Write each conceptual or behavioral explanation as one continuous paragraph (<= 6 sentences), not as bullets or a numbered list. Use bullet points only to list components or benefits. Keep each bullet short and self-explanatory, and define any jargon inline in parentheses.
 
 ### Authoritative Proofs (Primary Sources)
 1. **Cite the primary source**: Reference the exact document and section (`RFC 9112 §3.2`, POSIX man page, vendor spec).
@@ -119,6 +120,7 @@ When explaining a function, buffer, queue, state machine, or protocol mechanism:
 * [ ] Zero ad-hoc short forms or acronyms (technical terms like `Multipart Upload` spelled out in full)?
 * [ ] Every non-obvious term or internal phrase is self-explanatory or defined inline in parentheses on first use, and stays 100% consistent?
 * [ ] Zero analogies or metaphors (literal mechanics stated directly)?
+* [ ] Conceptual and behavioral explanations written as one cohesive paragraph, with bullet points reserved for short, self-explanatory lists (such as components or benefits) with inline jargon definitions?
 * [ ] Runtime mechanics grounded with concrete data, short inline-annotated code, and numerical traces where helpful?
 * [ ] Scheduled or delayed background tasks explicitly state their timing and operator delay-window risks?
 * [ ] Primary sources (for example, RFC sections) cited directly with verbatim quotes and normative levels when needed?

@@ -31,6 +31,17 @@ Concrete Before/After examples for controlled technical jargon, runtime traces w
 * **Before**: A semaphore works like a nightclub bouncer who lets in only 10 guests and makes everyone else wait outside.
 * **After**: A semaphore holds an integer counter set to 10. Each worker decrements the counter before it enters and increments the counter when it exits. When the counter reaches 0, additional workers wait until a slot opens.
 
+### Single-Paragraph Explanations vs. Component/Benefit Bullets
+* **Before (explanation split into a numbered list)**:
+  1. The worker pulls a job from the queue.
+  2. It acquires a lock on the target row.
+  3. It writes the new status to disk.
+  4. It releases the lock when the write finishes.
+* **After (one cohesive paragraph)**: The worker pulls a job from the queue, locks the target row, and writes the new status to disk. After the disk write finishes, the worker releases the lock so the next worker can update the same row.
+* **Allowed bullet list (short, self-explanatory components or benefits with inline jargon definitions)**:
+  * **Connection pool**: Reuses open database sockets across queries.
+  * **Write-ahead log (an append-only crash recovery file)**: Protects committed writes after a power loss.
+
 ---
 
 ## 2. Concrete Grounded Runtime Mechanics
