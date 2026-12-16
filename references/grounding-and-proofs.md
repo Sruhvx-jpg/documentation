@@ -22,6 +22,15 @@ Concrete Before/After examples for controlled technical jargon, runtime traces w
 * **Before**: Provision the cluster before onboarding new tenants.
 * **After**: Create the cluster before you add new tenants.
 
+### Self-Explanatory Words or Inline `(Short Explanation)`
+* **Before**: The cache runs a synchronous lease-sweep barrier on every lookup.
+* **After (plain words)**: On every lookup, the cache pauses the read to delete expired keys first.
+* **After (with inline explanation)**: On every lookup, the cache runs an eager eviction pass (a step that deletes expired keys before the read returns).
+
+### Literal Mechanics Only (No Analogies)
+* **Before**: A semaphore works like a nightclub bouncer who lets in only 10 guests and makes everyone else wait outside.
+* **After**: A semaphore holds an integer counter set to 10. Each worker decrements the counter before it enters and increments the counter when it exits. When the counter reaches 0, additional workers wait until a slot opens.
+
 ---
 
 ## 2. Concrete Grounded Runtime Mechanics
